@@ -1,0 +1,134 @@
+{
+ "components": {
+  "securitySchemes": {
+   "key": {
+    "in": "header",
+    "name": "X-API-Key",
+    "type": "apiKey"
+   }
+  }
+ },
+ "info": {
+  "title": "baud rate checking app",
+  "version": "3.3"
+ },
+ "openapi": "3.0.3",
+ "paths": {
+  "/": {
+   "get": {
+    "security": [],
+    "summary": "The page: a form and the last answers"
+   },
+   "post": {
+    "security": [],
+    "summary": "The form sends one input"
+   }
+  },
+  "/api/answer": {
+   "get": {
+    "security": [],
+    "summary": "F5 One answer: GET /api/answer?id=N gives one saved answer (400 for a bad id, 404 when there is no such answer)."
+   }
+  },
+  "/api/batch": {
+   "post": {
+    "security": [
+     {
+      "key": []
+     }
+    ],
+    "summary": "F4 Batch: POST /api/batch with the API key and a JSON list of up to 20 inputs gives one answer (or the errors) for each."
+   }
+  },
+  "/api/docs": {
+   "get": {
+    "security": [],
+    "summary": "F6 API docs: GET /api/docs lists every route of the app (v1 and v2), whether it needs the key, and what it does."
+   }
+  },
+  "/api/export.csv": {
+   "get": {
+    "security": [
+     {
+      "key": []
+     }
+    ],
+    "summary": "F1 Export: GET /api/export.csv with the API key gives every answer as a CSV file (opens in any spreadsheet)."
+   }
+  },
+  "/api/predict": {
+   "post": {
+    "security": [
+     {
+      "key": []
+     }
+    ],
+    "summary": "One answer for one JSON input"
+   }
+  },
+  "/api/range": {
+   "get": {
+    "security": [],
+    "summary": "Team feature (Asha's PR 1, fixed after review): GET /api/range?from=1&to=10 gives the answers with ids from..to (at most"
+   }
+  },
+  "/api/recent": {
+   "get": {
+    "security": [],
+    "summary": "The 10 newest answers"
+   }
+  },
+  "/api/search": {
+   "get": {
+    "security": [],
+    "summary": "F2 Search: GET /api/search?label=...&limit=... gives the newest answers, only one label if you ask (limit 1 to 100)."
+   }
+  },
+  "/api/stats": {
+   "get": {
+    "security": [],
+    "summary": "F3 Stats: GET /api/stats gives how many answers there are, how many of each label, and the average score."
+   }
+  },
+  "/api/version": {
+   "get": {
+    "security": [],
+    "summary": "Pair feature (you drive, Asha navigates): GET /api/version says the app version and how many feature routes it has."
+   }
+  },
+  "/api/whatif": {
+   "post": {
+    "security": [
+     {
+      "key": []
+     }
+    ],
+    "summary": "Try other values: what your app would answer if one field had other values"
+   }
+  },
+  "/health": {
+   "get": {
+    "security": [],
+    "summary": "Is the app up? (and how many answers)"
+   }
+  },
+  "/hooks/partner": {
+   "post": {
+    "security": [],
+    "summary": "Webhook: POST /hooks/partner receives events from the partner. Only a correct X-Signature (HMAC-SHA256 of the body with "
+   }
+  },
+  "/metrics": {
+   "get": {
+    "security": [],
+    "summary": "Requests, errors, slowest call"
+   }
+  },
+  "/ready": {
+   "get": {
+    "security": [],
+    "summary": "Ready check: GET /ready says 200 only when the database answers and every setting is there; else 503 with the missing na"
+   }
+  }
+ }
+}

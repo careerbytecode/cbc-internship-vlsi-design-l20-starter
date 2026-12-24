@@ -1,0 +1,13 @@
+name: security
+on: [push, pull_request]
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/secret_scan.py
+      - run: python tools/harden.py
+      - run: python tools/sec_check.py

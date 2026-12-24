@@ -1,0 +1,14 @@
+{
+ "name": "Your Name",
+ "headline": "VLSI Digital Design & Verification intern who ships tested software",
+ "email": "you@example.com",
+ "github": "https://github.com/your-github-name",
+ "bytespace": "https://www.careerbytecode.in/bytespace/",
+ "base_url": "https://your-github-name.github.io/portfolio",
+ "color": "#4338CA",
+ "project": "Baud rate check",
+ "summary": "I built Baud rate check from a first mini app to a delivered product: tested, reviewed, integrated with a partner API and shipped through my own CI/CD pipeline.",
+ "problem": "People who need baud rate checking should get a clear, safe answer fast, from an app that keeps working when things go wrong.",
+ "about": "I am a CareerByteCode intern on the VLSI Digital Design & Verification track. I learn by building one real app level by level and proving every release with tests and checks.",
+ "skills": ["Python", "Testing (unittest)", "REST APIs and webhooks", "SQLite and migrations", "Git, pull requests and code review", "CI/CD with GitHub Actions", "Docker and deploy config", "Writing clear docs"]
+}
